@@ -32,6 +32,8 @@ The tool gives each rule its own task and looks up every quote in the source tex
 
 ![System overview](docs/img/architecture.svg)
 
+**Figure 1.** System overview. Each rule *r* gets its own task and its own verdict *v*.
+
 1. The parser reads the document and marks the pages.
 2. One warm-up call loads the document into the server's prefix cache.
 3. Each rule runs as its own task and sees the full document.
@@ -40,9 +42,11 @@ The tool gives each rule its own task and looks up every quote in the source tex
 
 ![Steps for one rule](docs/img/per_rule.svg)
 
+**Figure 2.** Steps for one rule. Standard uses 1 model call per rule, strict 1 to 2, and max 1 to 3. A violation with no valid quote goes to human review. If the validator wants to clear a violation, the case also goes to human review.
+
 ![Setup page](docs/img/ui_setup.png)
 
-*Setup page with a synthetic contract. The interface is Chinese; this image was translated by the browser.*
+**Figure 3.** Setup page with a synthetic contract. The interface is Chinese; this image was translated by the browser.
 
 ## Design decisions
 
@@ -51,6 +55,8 @@ The tool gives each rule its own task and looks up every quote in the source tex
 **Same prefix, short suffix.** The document is the longest part of every prompt, so it comes first and never changes. Only the rule or review step at the end is different.
 
 ![Prompt layout](docs/img/kv_cache_prefix.svg)
+
+**Figure 4.** (a) Every call starts with the same text, so the server can reuse it. (b) Time to first token without and with the cached prefix.
 
 **Plain code for the workflow.** The steps are fixed, so `asyncio` and a concurrency limit are enough. An agent framework would add parts without adding a needed choice.
 
@@ -76,21 +82,6 @@ Please read these numbers with care:
 - Two borderline cases are not counted in precision.
 - Part of the gain from standard to strict came from sending cases to human review.
 - **A later rerun with a different model did not reproduce the gain from standard to strict.**
-
-## My role
-
-<!-- Draft. Check every [CONFIRM] and fill every blank before publishing. -->
-
-I worked on the audit pipeline, the FastAPI backend, the document viewer and the evaluation suite.
-
-- **Audit pipeline:** per-rule tasks, review depths and the quote check. [CONFIRM which parts you designed and which you extended]
-- **Backend:** upload, job handling and live results. [CONFIRM]
-- **Document viewer:** page view and quote highlighting. [CONFIRM how the work was shared with your teammate]
-- **Evaluation:** the synthetic contracts, the scoring script and 68 unit tests. [CONFIRM]
-- **Prefix caching:** the prompt layout and the timing tests. [CONFIRM]
-- **Team:** ____ people. My teammate worked on ____.
-- **A decision I made and why:** ____
-- **What I would do differently:** ____
 
 ## Limits
 
