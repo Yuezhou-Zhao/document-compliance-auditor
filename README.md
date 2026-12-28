@@ -2,7 +2,7 @@
 
 A web tool that helps reviewers check long tender documents and contracts against a list of rules. Each rule is checked separately, and each finding comes with quotes and page numbers.
 
-I worked on it as an AI Engineer Intern at H3C (February to August 2026).
+I worked on it as an AI Engineer Intern at H3C (February to August 2026). I implemented the audit pipeline, FastAPI backend, document viewer and evaluation suite.
 
 > The source code belongs to the company and is not in this repository. This page describes the design and the measured results. It contains no client documents, internal prompts or full rule text.
 
