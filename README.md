@@ -4,7 +4,7 @@ A web tool that helps reviewers check long tender documents and contracts agains
 
 I worked on it as an AI Engineer Intern at H3C (February to August 2026).
 
-> The source code belongs to the company and is not in this repository. This page describes the design and the measured results. It contains no client documents, prompts or rules.
+> The source code belongs to the company and is not in this repository. This page describes the design and the measured results. It contains no client documents, internal prompts or full rule text.
 
 ## Results at a glance
 
@@ -32,7 +32,7 @@ The tool gives each rule its own task and looks up every quote in the source tex
 
 ![System overview](docs/img/architecture.svg)
 
-**Figure 1.** System architecture. Purple boxes use the model. A rule can get its verdict early, because later steps run only when needed.
+**Figure 1.** System architecture. A rule can get its verdict early, because later steps run only when needed.
 
 1. The parser reads the document and marks the pages.
 2. One warm-up call loads the document into the server's prefix cache.
@@ -46,7 +46,7 @@ The tool gives each rule its own task and looks up every quote in the source tex
 
 ![Review page](docs/img/ui_review.png)
 
-**Figure 3.** Review page after a run on a synthetic contract. The quote for R-002 was clicked, so Article 4.1 is highlighted. Three of the ten result cards are shown. The interface and the contract are in Chinese; the text was translated for this image. This run used a public model after the internship.
+**Figure 3.** Review page after a run on a synthetic contract. The quote for R-008 was clicked, so Article 3.3 is highlighted. Three of the ten result cards are shown. The interface and the contract are in Chinese; the text was translated for this image. This run used a public model after the internship.
 
 <details>
 <summary>Setup page</summary>
@@ -91,6 +91,10 @@ Please read these numbers with care:
 - Two borderline cases are not counted in precision.
 - Part of the gain from standard to strict came from sending cases to human review.
 - **A later rerun with a different model did not reproduce the gain from standard to strict.**
+
+**Why was max less precise than strict?** The saved cases show the main reason. In max, the challenge changed 11 verdicts. The validator then moved 8 of them to "violation": 2 were right and 6 were wrong. These 6 are most of the extra false alarms, because max had 11 and strict had 5. The two depths were separate runs, so chance may also play a part.
+
+**What I take from this.** I would not claim that the challenge step improves accuracy. Next time I would record the model and its settings with every result, and start with a larger test set.
 
 ## Limits
 
