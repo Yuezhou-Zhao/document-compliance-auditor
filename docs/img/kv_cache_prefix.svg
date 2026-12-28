@@ -1,25 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 430" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Prompt layout for prefix caching">
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/></marker></defs>
-  <rect width="1180" height="430" fill="#0d1117"/>
-  <text x="40" y="44" fill="#e6edf3" font-size="21" font-weight="700" text-anchor="start">Prompt layout for prefix caching</text>
-  <text x="40" y="68" fill="#8b949e" font-size="14" font-weight="400" text-anchor="start">The long part is the same in every call, so the server can reuse it.</text>
-  <rect x="40" y="96" width="800" height="70" rx="8" fill="#12233b" stroke="#388bfd"/>
-  <text x="60" y="124" fill="#58a6ff" font-size="15" font-weight="700" text-anchor="start">Shared prefix</text>
-  <text x="60" y="148" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">instructions and the full document, identical in every call</text>
-  <rect x="852" y="96" width="288" height="70" rx="8" fill="#2b1f3a" stroke="#bc8cff"/>
-  <text x="872" y="124" fill="#d2a8ff" font-size="15" font-weight="700" text-anchor="start">Changing suffix</text>
-  <text x="872" y="148" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">the rule or the review step</text>
-  <rect x="40" y="206" width="300" height="78" rx="8" fill="#161b22" stroke="#d29922"/>
-  <text x="56" y="233" fill="#d29922" font-size="15" font-weight="700" text-anchor="start">Warm-up call</text>
-  <text x="56" y="256" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">processes the prefix once</text>
-  <path d="M 340 245 H 378" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
-  <rect x="382" y="206" width="758" height="78" rx="8" fill="#161b22" stroke="#3fb950"/>
-  <text x="398" y="233" fill="#3fb950" font-size="15" font-weight="700" text-anchor="start">Rule calls in parallel</text>
-  <text x="398" y="256" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">each one reuses the prefix and only processes its own short suffix</text>
-  <rect x="40" y="316" width="535" height="86" rx="8" fill="#161b22" stroke="#30363d"/>
-  <text x="60" y="350" fill="#e6edf3" font-size="19" font-weight="700" text-anchor="start">32% lower time to first token</text>
-  <text x="60" y="378" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">4.60 s cold, 3.13 s warm. 16K-token prefix, vLLM.</text>
-  <rect x="605" y="316" width="535" height="86" rx="8" fill="#161b22" stroke="#30363d"/>
-  <text x="625" y="350" fill="#e6edf3" font-size="19" font-weight="700" text-anchor="start">98% of prompt tokens from cache</text>
-  <text x="625" y="378" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">20K-token prefix, separate test on an OpenAI endpoint.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Prefix caching">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a1a1a"/></marker>
+    <pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a8a8a" stroke-width="1.6"/></pattern>
+  </defs>
+  <rect width="1000" height="330" fill="#ffffff"/>
+  <text x="300" y="26" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">(a) Prompt layout</text>
+  <text x="815" y="26" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">(b) Time to first token</text>
+  <text x="84" y="81" font-size="13" text-anchor="end" fill="#1a1a1a" font-weight="400">warm-up</text>
+  <rect x="96" y="62" width="400" height="28" fill="url(#h)" stroke="#1a1a1a" stroke-width="1.1"/>
+  <rect x="196" y="66" width="200" height="20" fill="#fff"/>
+  <text x="296" y="81" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400">instructions + full document</text>
+  <rect x="496" y="62" width="52" height="28" fill="url(#h)" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="84" y="123" font-size="13" text-anchor="end" fill="#1a1a1a" font-weight="400">rule 1</text>
+  <rect x="96" y="104" width="400" height="28" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="296" y="123" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400">instructions + full document</text>
+  <rect x="496" y="104" width="52" height="28" fill="url(#h)" stroke="#1a1a1a" stroke-width="1.1"/>
+  <rect x="508" y="108" width="28" height="20" fill="#fff"/>
+  <text x="522" y="122" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">r</tspan><tspan font-size="10" dy="4" font-style="italic">1</tspan></text>
+  <text x="84" y="165" font-size="13" text-anchor="end" fill="#1a1a1a" font-weight="400">rule 2</text>
+  <rect x="96" y="146" width="400" height="28" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="296" y="165" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400">instructions + full document</text>
+  <rect x="496" y="146" width="52" height="28" fill="url(#h)" stroke="#1a1a1a" stroke-width="1.1"/>
+  <rect x="508" y="150" width="28" height="20" fill="#fff"/>
+  <text x="522" y="164" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">r</tspan><tspan font-size="10" dy="4" font-style="italic">2</tspan></text>
+  <text x="84" y="231" font-size="13" text-anchor="end" fill="#1a1a1a" font-weight="400">rule N</text>
+  <rect x="96" y="212" width="400" height="28" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="296" y="231" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400">instructions + full document</text>
+  <rect x="496" y="212" width="52" height="28" fill="url(#h)" stroke="#1a1a1a" stroke-width="1.1"/>
+  <rect x="508" y="216" width="28" height="20" fill="#fff"/>
+  <text x="522" y="230" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">r</tspan><tspan font-size="10" dy="4" font-style="italic">N</tspan></text>
+  <text x="296" y="199" font-size="18" text-anchor="middle" fill="#1a1a1a" font-weight="400">⋮</text>
+  <rect x="96" y="262" width="16" height="12" fill="url(#h)" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="118" y="273" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="400">computed</text>
+  <rect x="200" y="262" width="16" height="12" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="222" y="273" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="400">reused from cache</text>
+  <text x="96" y="304" font-size="12" text-anchor="start" fill="#666666" font-weight="400">98% of prompt tokens reused (20K-token prefix, separate test on an OpenAI endpoint)</text>
+  <path d="M 620 14 V 316" fill="none" stroke="#666666" stroke-width="1.1" stroke-dasharray='5 4'/>
+  <path d="M 700 56 V 250 H 940" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+  <path d="M 695 250 H 700" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="690" y="254" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="400">0</text>
+  <path d="M 695 212 H 700" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="690" y="216" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="400">1</text>
+  <path d="M 695 174 H 700" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="690" y="178" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="400">2</text>
+  <path d="M 695 136 H 700" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="690" y="140" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="400">3</text>
+  <path d="M 695 98 H 700" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="690" y="102" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="400">4</text>
+  <path d="M 695 60 H 700" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="690" y="64" font-size="12" text-anchor="end" fill="#1a1a1a" font-weight="400">5</text>
+  <text x="664" y="153" font-size="12" text-anchor="middle" fill="#1a1a1a" transform="rotate(-90 664 153)">seconds</text>
+  <rect x="736" y="75.20000000000002" width="60" height="174.79999999999998" fill="url(#h)" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="766" y="68.20000000000002" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400">4.60</text>
+  <text x="766" y="268" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400">cold</text>
+  <rect x="844" y="131.06" width="60" height="118.94" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="874" y="124.06" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400">3.13</text>
+  <text x="874" y="268" font-size="13" text-anchor="middle" fill="#1a1a1a" font-weight="400">warm</text>
+  <text x="815" y="304" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">32% lower (16K-token prefix, vLLM, 3 cold and 9 warm calls)</text>
 </svg>

@@ -1,34 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 470" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="System overview">
-  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/></marker></defs>
-  <rect width="1180" height="470" fill="#0d1117"/>
-  <text x="40" y="44" fill="#e6edf3" font-size="21" font-weight="700" text-anchor="start">System overview</text>
-  <text x="40" y="68" fill="#8b949e" font-size="14" font-weight="400" text-anchor="start">Plain code controls the flow. Models only read and judge.</text>
-  <rect x="40" y="100" width="245" height="78" rx="8" fill="#161b22" stroke="#30363d"/>
-  <text x="56" y="127" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="start">Document</text>
-  <text x="56" y="150" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">PDF, DOCX, TXT or MD</text>
-  <path d="M 285 139 H 320" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
-  <rect x="322" y="100" width="245" height="78" rx="8" fill="#161b22" stroke="#30363d"/>
-  <text x="338" y="127" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="start">Parse</text>
-  <text x="338" y="150" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">add page markers</text>
-  <path d="M 567 139 H 602" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
-  <rect x="604" y="100" width="245" height="78" rx="8" fill="#161b22" stroke="#388bfd"/>
-  <text x="620" y="127" fill="#58a6ff" font-size="15" font-weight="700" text-anchor="start">Warm-up call</text>
-  <text x="620" y="150" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">fills the prefix cache</text>
-  <path d="M 849 139 H 884" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
-  <rect x="886" y="100" width="245" height="78" rx="8" fill="#161b22" stroke="#bc8cff"/>
-  <text x="902" y="127" fill="#d2a8ff" font-size="15" font-weight="700" text-anchor="start">Rule tasks</text>
-  <text x="902" y="150" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">one per rule, in parallel</text>
-  <path d="M 1008 178 V 226" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
-  <rect x="40" y="230" width="1100" height="96" rx="8" fill="#161b22" stroke="#d29922"/>
-  <text x="56" y="257" fill="#d29922" font-size="15" font-weight="700" text-anchor="start">For each rule</text>
-  <text x="56" y="281" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">Every task sees the full document and one rule. Quote check always runs. Challenge and validator depend on the depth and the result.</text>
-  <text x="56" y="303" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">See the next diagram for the steps.</text>
-  <path d="M 260 326 V 364" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
-  <path d="M 885 326 V 364" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
-  <rect x="40" y="368" width="535" height="78" rx="8" fill="#161b22" stroke="#3fb950"/>
-  <text x="56" y="395" fill="#3fb950" font-size="15" font-weight="700" text-anchor="start">Live results</text>
-  <text x="56" y="418" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">each rule is sent to the web page when it finishes (SSE)</text>
-  <rect x="605" y="368" width="535" height="78" rx="8" fill="#161b22" stroke="#30363d"/>
-  <text x="621" y="395" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="start">Report</text>
-  <text x="621" y="418" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">one last model call summarizes violations and review items</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="System overview">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a1a1a"/></marker>
+    <pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a8a8a" stroke-width="1.6"/></pattern>
+  </defs>
+  <rect width="1000" height="350" fill="#ffffff"/>
+  <rect x="36" y="122" width="64" height="84" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <rect x="30" y="128" width="64" height="84" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <rect x="24" y="134" width="64" height="84" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <path d="M 34 150 H 68" fill="none" stroke="#9a9a9a" stroke-width="1.1"/>
+  <path d="M 34 161 H 78" fill="none" stroke="#9a9a9a" stroke-width="1.1"/>
+  <path d="M 34 172 H 78" fill="none" stroke="#9a9a9a" stroke-width="1.1"/>
+  <path d="M 34 183 H 68" fill="none" stroke="#9a9a9a" stroke-width="1.1"/>
+  <path d="M 34 194 H 78" fill="none" stroke="#9a9a9a" stroke-width="1.1"/>
+  <path d="M 34 205 H 78" fill="none" stroke="#9a9a9a" stroke-width="1.1"/>
+  <text x="62" y="242" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Document</text>
+  <path d="M 104 176 H 142" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="144" y="150" width="96" height="52" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="192.0" y="181.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Parser</text>
+  <text x="192" y="222" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">page markers</text>
+  <path d="M 240 176 H 278" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="280" y="150" width="110" height="52" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="335.0" y="181.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Warm-up call</text>
+  <text x="335" y="222" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">fills prefix cache</text>
+  <rect x="436" y="34" width="262" height="284" fill="#fff" stroke="#1a1a1a" stroke-width="1.1" stroke-dasharray='5 4'/>
+  <text x="567" y="56" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">one task per rule, in parallel</text>
+  <path d="M 390 176 C 415 176, 415 92, 446 92" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="448" y="72" width="46" height="40" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="471" y="96" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">r</tspan><tspan font-size="10" dy="4" font-style="italic">1</tspan></text>
+  <path d="M 494 92 H 524" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="526" y="72" width="96" height="40" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="574.0" y="97.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Review</text>
+  <path d="M 622 92 H 646" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="648" y="78" width="38" height="28" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="667" y="96" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">v</tspan><tspan font-size="10" dy="4" font-style="italic">1</tspan></text>
+  <path d="M 390 176 C 415 176, 415 156, 446 156" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="448" y="136" width="46" height="40" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="471" y="160" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">r</tspan><tspan font-size="10" dy="4" font-style="italic">2</tspan></text>
+  <path d="M 494 156 H 524" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="526" y="136" width="96" height="40" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="574.0" y="161.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Review</text>
+  <path d="M 622 156 H 646" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="648" y="142" width="38" height="28" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="667" y="160" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">v</tspan><tspan font-size="10" dy="4" font-style="italic">2</tspan></text>
+  <path d="M 390 176 C 415 176, 415 262, 446 262" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="448" y="242" width="46" height="40" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="471" y="266" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">r</tspan><tspan font-size="10" dy="4" font-style="italic">N</tspan></text>
+  <path d="M 494 262 H 524" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="526" y="242" width="96" height="40" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="574.0" y="267.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Review</text>
+  <path d="M 622 262 H 646" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="648" y="248" width="38" height="28" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="667" y="266" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">v</tspan><tspan font-size="10" dy="4" font-style="italic">N</tspan></text>
+  <text x="471" y="214" font-size="18" text-anchor="middle" fill="#1a1a1a" font-weight="400">⋮</text>
+  <text x="574" y="214" font-size="18" text-anchor="middle" fill="#1a1a1a" font-weight="400">⋮</text>
+  <text x="667" y="214" font-size="18" text-anchor="middle" fill="#1a1a1a" font-weight="400">⋮</text>
+  <path d="M 698 176 H 730" fill="none" stroke="#1a1a1a" stroke-width="1.1"/>
+  <path d="M 730 176 V 108 H 768" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <path d="M 730 176 V 246 H 768" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="770" y="82" width="112" height="52" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="826.0" y="113.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Web page</text>
+  <text x="826" y="152" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">each result as it finishes</text>
+  <rect x="770" y="220" width="112" height="52" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="826.0" y="251.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Summary call</text>
+  <path d="M 882 246 H 914" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
+  <rect x="916" y="220" width="64" height="52" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="948.0" y="251.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Report</text>
+  <text x="826" y="290" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">violations and review cases</text>
+  <rect x="24" y="322" width="16" height="12" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="46" y="333" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="400">model call</text>
+  <rect x="130" y="322" width="16" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
+  <text x="152" y="333" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="400">plain code or data</text>
 </svg>
