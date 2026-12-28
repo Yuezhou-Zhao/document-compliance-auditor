@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Steps for one rule">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/></marker></defs>
+  <rect width="1180" height="640" fill="#0d1117"/>
+  <text x="40" y="44" fill="#e6edf3" font-size="21" font-weight="700" text-anchor="start">Steps for one rule</text>
+  <text x="40" y="68" fill="#8b949e" font-size="14" font-weight="400" text-anchor="start">The review depth sets which steps can run.</text>
+  <text x="890" y="104" fill="#8b949e" font-size="13" font-weight="700" text-anchor="middle">standard</text>
+  <text x="990" y="104" fill="#8b949e" font-size="13" font-weight="700" text-anchor="middle">strict</text>
+  <text x="1090" y="104" fill="#8b949e" font-size="13" font-weight="700" text-anchor="middle">max</text>
+  <rect x="40" y="120" width="770" height="92" rx="8" fill="#161b22" stroke="#30363d"/>
+  <text x="56" y="147" fill="#e6edf3" font-size="15" font-weight="700" text-anchor="start">1  Initial audit</text>
+  <text x="56" y="170" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">Reads the full document and one rule.</text>
+  <text x="56" y="189" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">Returns a verdict, a confidence, quotes and a reason.</text>
+  <text x="890" y="170" fill="#3fb950" font-size="14" font-weight="600" text-anchor="middle">yes</text>
+  <text x="990" y="170" fill="#3fb950" font-size="14" font-weight="600" text-anchor="middle">yes</text>
+  <text x="1090" y="170" fill="#3fb950" font-size="14" font-weight="600" text-anchor="middle">yes</text>
+  <path d="M 425 212 V 232" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="40" y="234" width="770" height="92" rx="8" fill="#161b22" stroke="#3fb950"/>
+  <text x="56" y="261" fill="#3fb950" font-size="15" font-weight="700" text-anchor="start">2  Quote check</text>
+  <text x="56" y="284" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">Looks for each quote in the document. Uses no model call.</text>
+  <text x="56" y="303" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">A violation with no quote left goes to human review.</text>
+  <text x="890" y="284" fill="#3fb950" font-size="14" font-weight="600" text-anchor="middle">yes</text>
+  <text x="990" y="284" fill="#3fb950" font-size="14" font-weight="600" text-anchor="middle">yes</text>
+  <text x="1090" y="284" fill="#3fb950" font-size="14" font-weight="600" text-anchor="middle">yes</text>
+  <path d="M 425 326 V 346" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="40" y="348" width="770" height="92" rx="8" fill="#161b22" stroke="#d29922"/>
+  <text x="56" y="375" fill="#d29922" font-size="15" font-weight="700" text-anchor="start">3  Challenge</text>
+  <text x="56" y="398" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">Asks the model to test its own verdict, then checks the quotes again.</text>
+  <text x="56" y="417" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">Skipped for "not applicable" and for "compliant" with confidence of 0.9 or more.</text>
+  <text x="890" y="398" fill="#6e7681" font-size="14" font-weight="600" text-anchor="middle">no</text>
+  <text x="990" y="398" fill="#d29922" font-size="14" font-weight="600" text-anchor="middle">if needed</text>
+  <text x="1090" y="398" fill="#d29922" font-size="14" font-weight="600" text-anchor="middle">if needed</text>
+  <path d="M 425 440 V 460" fill="none" stroke="#8b949e" stroke-width="1.5" marker-end="url(#a)"/>
+  <rect x="40" y="462" width="770" height="92" rx="8" fill="#161b22" stroke="#f85149"/>
+  <text x="56" y="489" fill="#f85149" font-size="15" font-weight="700" text-anchor="start">4  Validator</text>
+  <text x="56" y="512" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">A fresh context reviews the verdict and quotes, without the earlier reasoning.</text>
+  <text x="56" y="531" fill="#8b949e" font-size="13" font-weight="400" text-anchor="start">Runs for a violation, a confidence below 0.8, or a changed verdict.</text>
+  <text x="890" y="512" fill="#6e7681" font-size="14" font-weight="600" text-anchor="middle">no</text>
+  <text x="990" y="512" fill="#6e7681" font-size="14" font-weight="600" text-anchor="middle">no</text>
+  <text x="1090" y="512" fill="#d29922" font-size="14" font-weight="600" text-anchor="middle">if needed</text>
+  <text x="40" y="594" fill="#8b949e" font-size="13" font-weight="700" text-anchor="start">Model calls per rule</text>
+  <text x="890" y="594" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">1</text>
+  <text x="990" y="594" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">1 to 2</text>
+  <text x="1090" y="594" fill="#e6edf3" font-size="14" font-weight="700" text-anchor="middle">1 to 3</text>
+  <text x="40" y="624" fill="#e6edf3" font-size="13.5" font-weight="600" text-anchor="start">If the validator wants to clear a violation, the case goes to human review. It is never cleared automatically.</text>
+</svg>
