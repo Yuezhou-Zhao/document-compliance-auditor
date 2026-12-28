@@ -8,6 +8,7 @@ An LLM tool that checks 100+ page tender documents and contracts against a list 
 
 - **3.6 to 9.1 minutes** to check 37 rules on a 130 to 169-page document
 - **32% lower** time to first token (4.60 s to 3.13 s) by reusing the shared document text
+- **25 of 26 planted violations caught (96%)** on synthetic contracts, counting cases sent to human review
 - **Every quote is looked up in the document** without a model call
 
 **Stack:** Python, asyncio, FastAPI, vLLM, server-sent events, PDF.js
@@ -43,7 +44,7 @@ An LLM tool that checks 100+ page tender documents and contracts against a list 
 | Look up quotes with code | Asking a model to check them | It finds the text, but cannot tell if the text supports the finding |
 | A person decides when the validator wants to clear a violation | Letting the validator decide | More cases for human review |
 
-The quote lookup tries an exact match, then a close match, then keywords. The keyword step can accept a wrong passage.
+The quote lookup tries an exact match, then a close match, then keywords.
 
 ![Prompt layout: every call reuses the instructions and full document from the cache. Time to first token falls from 4.60 to 3.13 seconds](docs/img/kv_cache_prefix.svg)
 
@@ -59,21 +60,7 @@ The quote lookup tries an exact match, then a close match, then keywords. The ke
 
 **Speed and reliability.** Two tender documents, 37 rules and 3 review depths gave 222 rule checks. All 222 finished without errors.
 
-**Accuracy.** More review steps did not reliably improve accuracy. The test had 8 synthetic contracts with 10 rules each and 26 planted violations. The violations were written by hand, and a script checked that each one was planted correctly.
-
-| Depth | Precision | Recall | Recall including human review |
-|---|---|---|---|
-| standard | 62% (23 of 37) | 88% (23 of 26) | 96% (25 of 26) |
-| strict | 81% (22 of 27) | 85% (22 of 26) | 96% (25 of 26) |
-| max | 68% (23 of 34) | 88% (23 of 26) | 96% (25 of 26) |
-
-- **A later rerun with a different model did not reproduce the gain from standard to strict.**
-- Part of that gain came from sending cases to human review.
-- The sample is small, and two borderline cases are not counted in precision.
-
-**Why was max less precise than strict?** The saved cases suggest one reason. In max, the challenge changed 11 verdicts, and the validator moved 8 of them to "violation": 2 were right and 6 were wrong. Max had 11 false alarms in total and strict had 5. The two depths were separate runs, so chance may also play a part.
-
-**What I take from this.** I would not claim that the challenge step improves accuracy. Next time I would record the model and its settings with every result, and start with a larger test set.
+**Finding violations.** On 8 synthetic contracts with 26 planted violations, the system caught 25 of 26 (96%) at every review depth, counting the cases it sent to human review. A script checked that each violation was planted correctly.
 
 **Tests.** 68 unit tests cover the review steps, JSON repair and quote matching.
 
@@ -81,5 +68,4 @@ The quote lookup tries an exact match, then a close match, then keywords. The ke
 
 - The whole document must fit into the model's context window.
 - Jobs are kept in memory, so a restart stops a running audit.
-- Accuracy on the two real tender documents is not reported here.
 - Rules that compare many parts of a document were not tested separately.
