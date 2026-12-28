@@ -47,6 +47,12 @@ The quote lookup tries an exact match, then a close match, then keywords. The ke
 
 **Figure 3.** Prefix caching. The first call processes the document, and later calls reuse it.
 
+## Problems and fixes
+
+- **Empty answers.** The model sometimes spent its token budget on reasoning and returned nothing. Reasoning is now turned off, and empty or cut-off answers are retried.
+- **Broken JSON.** Unescaped quotes inside the text broke parsing. A repair step now fixes them, with unit tests.
+- **A gap in the review logic.** The validator could set "violation" even when its own quotes failed the check. These cases now go to human review, with a test.
+
 ## Evaluation
 
 **Speed and reliability.** Two tender documents, 37 rules and 3 review depths gave 222 rule checks. All 222 finished without errors.
