@@ -1,42 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Steps for one rule">
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1a1a1a"/></marker>
-    <pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a8a8a" stroke-width="1.6"/></pattern>
-  </defs>
-  <rect width="1000" height="350" fill="#ffffff"/>
-  <text x="190" y="28" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">all depths</text>
-  <text x="540" y="28" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">strict, max</text>
-  <text x="850" y="28" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">max only</text>
-  <path d="M 366 14 V 232" fill="none" stroke="#666666" stroke-width="1.1" stroke-dasharray='5 4'/>
-  <path d="M 712 14 V 232" fill="none" stroke="#666666" stroke-width="1.1" stroke-dasharray='5 4'/>
-  <path d="M 14 112 H 38" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
-  <text x="20" y="98" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400"><tspan font-style="italic">r</tspan><tspan font-size="10" dy="4" font-style="italic">i</tspan></text>
-  <rect x="40" y="84" width="120" height="56" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
-  <text x="100.0" y="117.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Initial audit</text>
-  <path d="M 160 112 H 198" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
-  <rect x="200" y="84" width="120" height="56" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
-  <text x="260.0" y="117.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Quote check</text>
-  <path d="M 320 112 H 408" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
-  <rect x="410" y="84" width="110" height="56" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
-  <text x="465.0" y="117.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Challenge</text>
-  <path d="M 520 112 H 556" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
-  <rect x="558" y="84" width="110" height="56" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
-  <text x="613.0" y="117.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Quote check</text>
-  <path d="M 668 112 H 778" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
-  <rect x="780" y="84" width="140" height="56" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
-  <text x="850.0" y="117.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Validator</text>
-  <text x="539" y="56" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">skipped if the verdict is not applicable,</text>
-  <text x="539" y="72" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">or compliant with c ≥ 0.9</text>
-  <text x="850" y="56" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">runs for a violation, c &lt; 0.8,</text>
-  <text x="850" y="72" font-size="12" text-anchor="middle" fill="#666666" font-weight="400">or a changed verdict</text>
-  <path d="M 260 140 V 250" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
-  <path d="M 613 140 V 250" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
-  <path d="M 850 140 V 250" fill="none" stroke="#1a1a1a" stroke-width="1.1" marker-end='url(#a)'/>
-  <rect x="40" y="252" width="880" height="48" fill="#ececec" stroke="#1a1a1a" stroke-width="1.1"/>
-  <text x="480" y="281" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">Result:  violation  |  compliant  |  not applicable  |  human review</text>
-  <rect x="40" y="322" width="16" height="12" fill="#dce6f1" stroke="#1a1a1a" stroke-width="1.1"/>
-  <text x="62" y="333" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="400">model call</text>
-  <rect x="146" y="322" width="16" height="12" fill="#fff" stroke="#1a1a1a" stroke-width="1.1"/>
-  <text x="168" y="333" font-size="12" text-anchor="start" fill="#1a1a1a" font-weight="400">plain code</text>
-  <text x="920" y="333" font-size="12" text-anchor="end" fill="#666666" font-weight="400">c: confidence reported by the model</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" font-family="Inter, -apple-system, Segoe UI, Arial, sans-serif" role="img" aria-label="One rule, step by step, with an example">
+<defs><marker id="k" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0.8 L 9 5 L 0 9.2 z" fill="#5b6672"/></marker><marker id="b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0.8 L 9 5 L 0 9.2 z" fill="#2f6fb2"/></marker><marker id="p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0.8 L 9 5 L 0 9.2 z" fill="#7654a8"/></marker><marker id="g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0.8 L 9 5 L 0 9.2 z" fill="#2c8557"/></marker><pattern id="h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><line x1="0" y1="0" x2="0" y2="6" stroke="#9aa5b1" stroke-width="1.6"/></pattern></defs>
+<rect width="1200" height="500" fill="#ffffff"/>
+<rect x="24" y="24" width="300" height="330" rx="7" fill="#fff" stroke="#b8c1ca" stroke-width="1.3"/>
+<text x="42" y="52" font-size="14" fill="#5b6672" font-weight="700" text-anchor="start">Synthetic contract, page 1</text>
+<rect x="42" y="72" width="250" height="6" rx="3" fill="#e4e8ec"/>
+<rect x="42" y="88" width="220" height="6" rx="3" fill="#e4e8ec"/>
+<rect x="42" y="104" width="240" height="6" rx="3" fill="#e4e8ec"/>
+<rect x="36" y="132" width="276" height="120" rx="5" fill="#fff3c4" stroke="#e6c65c" stroke-width="1.3"/>
+<text x="48" y="155" font-size="13" fill="#1f2933" font-weight="400" text-anchor="start">Article 4.1 If Party B delivers late, it</text>
+<text x="48" y="175" font-size="13" fill="#1f2933" font-weight="400" text-anchor="start">shall pay Party A 0.5% of the total</text>
+<text x="48" y="195" font-size="13" fill="#1f2933" font-weight="400" text-anchor="start">contract price for each day of delay.</text>
+<text x="48" y="215" font-size="13" fill="#1f2933" font-weight="400" text-anchor="start">There is no upper limit on the total</text>
+<text x="48" y="235" font-size="13" fill="#1f2933" font-weight="400" text-anchor="start">penalty until Party B completes delivery.</text>
+<rect x="42" y="274" width="240" height="6" rx="3" fill="#e4e8ec"/>
+<rect x="42" y="290" width="200" height="6" rx="3" fill="#e4e8ec"/>
+<rect x="42" y="306" width="250" height="6" rx="3" fill="#e4e8ec"/>
+<rect x="42" y="322" width="180" height="6" rx="3" fill="#e4e8ec"/>
+<rect x="24" y="374" width="300" height="60" rx="7" fill="#e9f1fa" stroke="#2f6fb2" stroke-width="1.3"/>
+<text x="42" y="398" font-size="14" fill="#2f6fb2" font-weight="700" text-anchor="start">Rule R-002</text>
+<text x="42" y="419" font-size="13" fill="#1f2933" font-weight="400" text-anchor="start">Limit on late penalties</text>
+<path d="M 324 189 H 344 V 130 H 366" fill="none" stroke="#2f6fb2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M 324 404 H 344 V 130" fill="none" stroke="#2f6fb2" stroke-width="1.7" stroke-linejoin="round"/>
+<rect x="370" y="84" width="180" height="188" rx="8" fill="#f2edf9" stroke="#7654a8" stroke-width="1.3"/>
+<circle cx="392" cy="110" r="12" fill="#7654a8"/><text x="392" y="115" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="412" y="115" font-size="14.5" fill="#7654a8" font-weight="700" text-anchor="start">Initial audit</text>
+<text x="384" y="146" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">Reads the contract</text>
+<text x="384" y="166" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">and this one rule.</text>
+<text x="384" y="186" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start"></text>
+<text x="384" y="206" font-size="13" fill="#1f2933" font-weight="600" text-anchor="start">Verdict: violation</text>
+<text x="384" y="226" font-size="13" fill="#1f2933" font-weight="600" text-anchor="start">Quote: Article 4.1</text>
+<rect x="574" y="84" width="180" height="188" rx="8" fill="#fff" stroke="#b8c1ca" stroke-width="1.3"/>
+<circle cx="596" cy="110" r="12" fill="#5b6672"/><text x="596" y="115" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="616" y="115" font-size="14.5" fill="#1f2933" font-weight="700" text-anchor="start">Quote check</text>
+<text x="588" y="146" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">Looks for the quote</text>
+<text x="588" y="166" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">in the contract.</text>
+<text x="588" y="186" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start"></text>
+<text x="588" y="206" font-size="13" fill="#1f2933" font-weight="600" text-anchor="start">Found on page 1</text>
+<text x="588" y="226" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">No model call.</text>
+<rect x="778" y="84" width="180" height="188" rx="8" fill="#f2edf9" stroke="#7654a8" stroke-width="1.3"/>
+<circle cx="800" cy="110" r="12" fill="#7654a8"/><text x="800" y="115" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="820" y="115" font-size="14.5" fill="#7654a8" font-weight="700" text-anchor="start">Challenge</text>
+<text x="792" y="146" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">Looks for exceptions</text>
+<text x="792" y="166" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">and other clauses,</text>
+<text x="792" y="186" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">then checks quotes.</text>
+<text x="792" y="206" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start"></text>
+<text x="792" y="226" font-size="13" fill="#1f2933" font-weight="600" text-anchor="start">Verdict: kept</text>
+<rect x="982" y="84" width="194" height="188" rx="8" fill="#fff" stroke="#7654a8" stroke-width="1.3" stroke-dasharray="5 4"/>
+<circle cx="1004" cy="110" r="12" fill="#7654a8"/><text x="1004" y="115" font-size="13" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="1024" y="115" font-size="14.5" fill="#7654a8" font-weight="700" text-anchor="start">Validator</text>
+<text x="996" y="146" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">A fresh second</text>
+<text x="996" y="166" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">opinion, without the</text>
+<text x="996" y="186" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">earlier reasoning.</text>
+<text x="996" y="206" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start"></text>
+<text x="996" y="226" font-size="13" fill="#1f2933" font-weight="600" text-anchor="start">Not run at this depth</text>
+<path d="M 550 178 H 570" fill="none" stroke="#2f6fb2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M 754 178 H 774" fill="none" stroke="#2f6fb2" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#b)"/>
+<path d="M 958 178 H 978" fill="none" stroke="#5b6672" stroke-width="1.7" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#k)"/>
+<path d="M 370 68 V 62 H 754 V 68" fill="none" stroke="#5b6672" stroke-width="1.4"/>
+<rect x="384" y="53" width="159.5" height="18" fill="#fff"/><text x="388" y="67" font-size="13" fill="#5b6672" font-weight="600" text-anchor="start">standard: steps 1 and 2</text>
+<path d="M 370 46 V 40 H 958 V 46" fill="none" stroke="#2f6fb2" stroke-width="1.4"/>
+<rect x="384" y="31" width="237.5" height="18" fill="#fff"/><text x="388" y="45" font-size="13" fill="#2f6fb2" font-weight="600" text-anchor="start">strict: steps 1 to 3 (this example)</text>
+<path d="M 370 24 V 18 H 1176 V 24" fill="none" stroke="#5b6672" stroke-width="1.4"/>
+<rect x="384" y="9" width="120.5" height="18" fill="#fff"/><text x="388" y="23" font-size="13" fill="#5b6672" font-weight="600" text-anchor="start">max: steps 1 to 4</text>
+<path d="M 868 272 V 326" fill="none" stroke="#2c8557" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#g)"/>
+<rect x="574" y="330" width="602" height="104" rx="7" fill="#e8f5ed" stroke="#2c8557" stroke-width="1.3"/>
+<text x="594" y="357" font-size="14" fill="#2c8557" font-weight="700" text-anchor="start">Result card</text>
+<rect x="594" y="370" width="86" height="26" rx="13" fill="#fde8e8" stroke="#d64545" stroke-width="1.3"/>
+<text x="637" y="388" font-size="13" fill="#b42318" font-weight="700" text-anchor="middle">Violation</text>
+<text x="692" y="388" font-size="13.5" fill="#1f2933" font-weight="400" text-anchor="start">The late penalty has no upper limit.</text>
+<text x="594" y="419" font-size="13" fill="#5b6672" font-weight="400" text-anchor="start">P1  Article 4.1  "...no upper limit on the total penalty..."</text>
+<path d="M 574 400 H 350 V 230 H 328" fill="none" stroke="#2c8557" stroke-width="1.7" stroke-linejoin="round" marker-end="url(#g)"/>
+<text x="362" y="392" font-size="12.5" fill="#2c8557" font-weight="400" text-anchor="start">click the quote to see it</text>
+<text x="24" y="468" font-size="13.5" fill="#1f2933" font-weight="600" text-anchor="start">Doubtful cases go to a person: a violation with no valid quote, or a violation that the validator wants to clear.</text>
+<text x="24" y="488" font-size="12.5" fill="#5b6672" font-weight="400" text-anchor="start">Challenge is skipped for "not applicable" and for "compliant" with confidence of 0.9 or more. Validator runs for a violation, confidence below 0.8, or a changed verdict.</text>
 </svg>
