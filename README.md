@@ -92,7 +92,7 @@ Please read these numbers with care:
 - Part of the gain from standard to strict came from sending cases to human review.
 - **A later rerun with a different model did not reproduce the gain from standard to strict.**
 
-The saved cases suggest one reason. In max, the challenge changed 11 verdicts, and the validator moved 8 of them to "violation": 2 were right and 6 were wrong. Max had 11 false alarms in total and strict had 5. The two depths were separate runs, so chance may also play a part.
+**Why was max less precise than strict?** The saved cases suggest one reason. In max, the challenge changed 11 verdicts, and the validator moved 8 of them to "violation": 2 were right and 6 were wrong. Max had 11 false alarms in total and strict had 5. The two depths were separate runs, so chance may also play a part.
 
 **What I take from this.** I would not claim that the challenge step improves accuracy. Next time I would record the model and its settings with every result, and start with a larger test set.
 
