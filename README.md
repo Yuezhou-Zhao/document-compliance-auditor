@@ -32,7 +32,7 @@ The tool gives each rule its own task and looks up every quote in the source tex
 
 ![System overview](docs/img/architecture.svg)
 
-**Figure 1.** System overview. Each rule *r* gets its own task and its own verdict *v*.
+**Figure 1.** System architecture. Purple boxes use the model. A rule can get its verdict early, because later steps run only when needed.
 
 1. The parser reads the document and marks the pages.
 2. One warm-up call loads the document into the server's prefix cache.
@@ -42,11 +42,20 @@ The tool gives each rule its own task and looks up every quote in the source tex
 
 ![Steps for one rule](docs/img/per_rule.svg)
 
-**Figure 2.** Steps for one rule. Standard uses 1 model call per rule, strict 1 to 2, and max 1 to 3. A violation with no valid quote goes to human review. If the validator wants to clear a violation, the case also goes to human review.
+**Figure 2.** One rule, step by step, with a real run on a synthetic contract (translated from Chinese). Standard uses 1 model call per rule, strict 1 to 2, and max 1 to 3.
+
+![Review page](docs/img/ui_review.png)
+
+**Figure 3.** Review page after a run on a synthetic contract. The quote for R-002 was clicked, so Article 4.1 is highlighted. Three of the ten result cards are shown. The interface and the contract are in Chinese; the text was translated for this image. This run used a public model after the internship.
+
+<details>
+<summary>Setup page</summary>
 
 ![Setup page](docs/img/ui_setup.png)
 
-**Figure 3.** Setup page with a synthetic contract. The interface is Chinese; this image was translated by the browser.
+**Figure 4.** Setup page: document, rule set and review depth. Text translated from Chinese.
+
+</details>
 
 ## Design decisions
 
@@ -56,7 +65,7 @@ The tool gives each rule its own task and looks up every quote in the source tex
 
 ![Prompt layout](docs/img/kv_cache_prefix.svg)
 
-**Figure 4.** (a) Every call starts with the same text, so the server can reuse it. (b) Time to first token without and with the cached prefix.
+**Figure 5.** Every call starts with the same text, so the server can reuse it. The chart shows the time to first token without and with the cached prefix.
 
 **Plain code for the workflow.** The steps are fixed, so `asyncio` and a concurrency limit are enough. An agent framework would add parts without adding a needed choice.
 
