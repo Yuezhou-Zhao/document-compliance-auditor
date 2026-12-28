@@ -12,6 +12,8 @@ An LLM tool that checks 100+ page tender documents and contracts against a list 
 
 **Stack:** Python, asyncio, FastAPI, vLLM, server-sent events, PDF.js
 
+**Follow-up project with public code:** [Contract Rule Checker](https://github.com/Yuezhou-Zhao/contract-rule-checker), built independently after the internship with public data and no company code.
+
 > The source code belongs to the company and is not in this repository. This page contains no client documents, internal prompts or full rule text.
 
 ## How it works
