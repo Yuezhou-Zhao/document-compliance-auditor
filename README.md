@@ -27,6 +27,8 @@ An LLM tool that checks 100+ page tender documents and contracts against a list 
 
 **Figure 2.** A real run on a synthetic contract. Standard uses 1 model call per rule, strict 1 to 2, and max 1 to 3.
 
+In strict and max modes, a challenge step makes the model defend its first answer. It runs on every violation, unclear result and low-confidence pass, and is skipped for confident passes and rules that do not apply.
+
 <details>
 <summary>Setup page</summary>
 
